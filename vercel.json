@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "public/**", "use": "@vercel/static" },
+    { "src": "api/bot.js",   "use": "@vercel/node" },
+    { "src": "api/works.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/bot",   "dest": "/api/bot.js"   },
+    { "src": "/api/works", "dest": "/api/works.js" },
+    { "src": "/",          "dest": "/public/index.html" }
+  ]
+}
