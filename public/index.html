@@ -202,7 +202,7 @@ footer{background:#0f0d0a;padding:32px 6%;display:flex;align-items:center;justif
         <div class="feature"><div class="feature-ico">❤️</div><div class="feature-text">Recipes passed down for generations</div></div>
       </div>
     </div>
-    <div class="about-img">👩‍🍳</div>
+    <div class="about-img" id="aboutImg">👩‍🍳</div>
   </div>
 </section>
 
@@ -305,12 +305,20 @@ async function loadDynamic() {
       })
     }
 
-    // Logo
+    // Logo — used for favicon AND hero about image
     if (d.logo) {
       document.querySelectorAll("link[rel='icon']").forEach(l => l.remove())
       const link = document.createElement('link')
       link.rel = 'icon'; link.href = d.logo + '?v=' + Date.now()
       document.head.appendChild(link)
+
+      const aboutImg = document.getElementById('aboutImg')
+      if (aboutImg) {
+        aboutImg.style.backgroundImage = `url('${d.logo}')`
+        aboutImg.style.backgroundSize  = 'cover'
+        aboutImg.style.backgroundPosition = 'center'
+        aboutImg.textContent = ''
+      }
     }
   } catch(e) {}
 }
