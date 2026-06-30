@@ -176,38 +176,14 @@ footer{background:#0f0d0a;padding:32px 6%;display:flex;align-items:center;justif
   <div class="section-h">Today's Delicacies</div>
   <p class="section-sub">Made fresh daily. Menu updates regularly — check back often for new dishes and weekly specials.</p>
   <div class="menu-grid" id="menuGrid">
-    <!-- Default items -->
-    <div class="menu-card fade">
-      <div class="menu-card-img">🍛</div>
+    <!-- Items load dynamically from bot — add via Telegram -->
+    <div class="menu-card fade" id="menuPlaceholder" style="border:1px dashed rgba(58,47,36,0.2);background:transparent;box-shadow:none">
+      <div class="menu-card-img" style="background:rgba(58,47,36,0.04)">🍽️</div>
       <div class="menu-card-body">
         <div class="menu-card-top">
-          <div class="menu-card-title">Jollof Rice Special</div>
-          <div class="menu-card-price">$12</div>
+          <div class="menu-card-title" style="opacity:.4">Menu coming soon</div>
         </div>
-        <div class="menu-card-desc">Smoky party-style jollof rice served with grilled chicken and fried plantain.</div>
-        <span class="menu-card-tag">Bestseller</span>
-      </div>
-    </div>
-    <div class="menu-card fade">
-      <div class="menu-card-img">🍲</div>
-      <div class="menu-card-body">
-        <div class="menu-card-top">
-          <div class="menu-card-title">Egusi Soup & Pounded Yam</div>
-          <div class="menu-card-price">$15</div>
-        </div>
-        <div class="menu-card-desc">Rich melon seed soup with assorted meat, served with freshly pounded yam.</div>
-        <span class="menu-card-tag">Chef's Choice</span>
-      </div>
-    </div>
-    <div class="menu-card fade">
-      <div class="menu-card-img">🍢</div>
-      <div class="menu-card-body">
-        <div class="menu-card-top">
-          <div class="menu-card-title">Suya Platter</div>
-          <div class="menu-card-price">$10</div>
-        </div>
-        <div class="menu-card-desc">Spicy grilled beef skewers with onions, tomatoes and our signature spice blend.</div>
-        <span class="menu-card-tag">Spicy</span>
+        <div class="menu-card-desc">Dishes will appear here as they're added.</div>
       </div>
     </div>
   </div>
@@ -284,6 +260,10 @@ async function loadDynamic() {
     // Menu items (using "works" data structure)
     const items = d.works || []
     const grid  = document.getElementById('menuGrid')
+    if (items.length) {
+      const ph = document.getElementById('menuPlaceholder')
+      if (ph) ph.remove()
+    }
     items.forEach(item => {
       const card = document.createElement('div')
       card.className = 'menu-card fade'
